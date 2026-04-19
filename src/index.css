@@ -1,57 +1,247 @@
-/* Center the whole app */
-body {
+* {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  background: #0f172a;
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+  font-family: "Segoe UI", sans-serif;
 }
-
-/* Game container */
-.Board {
-  background: #1e293b;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-}
-
-/* Each row */
-.board-row {
-  display: flex;
-}
-
-/* Square buttons */
-.squares {
-  width: 80px;
-  height: 80px;
-  margin: 5px;
-  font-size: 28px;
-  font-weight: bold;
-  color: #fff;
-  background: #334155;
-  border: none;
-  border-radius: 10px;
+.option {
   cursor: pointer;
-  transition: all 0.2s ease;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: all 0.3s ease;
 }
 
-/* Hover effect */
-.squares:hover {
-  background: #475569;
-  transform: scale(1.05);
+.option:hover {
+  background-color: #f0f0f0;
+  transform: scale(1.02);
+}
+.selected {
+  background-color: aqua;
+}
+/** {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
 }
 
-/* Click effect */
-.squares:active {
-  transform: scale(0.95);
+.navbar {
+  height: 45px;
+  background-color: #002d54;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
 }
 
-/* Winner / status text */
-h2 {
+.main-container {
+  display: flex;
+  height: calc(100vh - 45px);
+}
+
+/* Left Sidebar 
+.sidebar {
+  width: 200px;
+  border-right: 1px solid #ddd;
+  background: #fff;
+}
+.nav-item {
+  padding: 12px 20px;
+  font-size: 0.9rem;
+  color: #555;
+  display: flex;
+  gap: 10px;
+  cursor: pointer;
+}
+.nav-item.active {
+  background: #f5f5f5;
+  font-weight: bold;
+  border-left: 3px solid #002d54;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+}
+.breadcrumb-bar {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+.add-btn {
+  margin-left: 15px;
+  background: #eee;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.file-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.file-table th {
+  text-align: left;
+  padding: 12px 15px;
+  color: #999;
+  font-weight: normal;
+  font-size: 0.8rem;
+  border-bottom: 1px solid #eee;
+}
+.file-table td {
+  padding: 12px 15px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #f9f9f9;
+}
+.selected-row {
+  background-color: #f0f7ff;
+}
+
+.folder-icon {
+  color: #5b87b2;
+  margin-right: 8px;
+}
+.file-icon {
+  color: #888;
+  margin-right: 8px;
+}
+.text-muted {
+  color: #aaa;
+  font-size: 0.85rem;
+}
+
+
+.screenshot-icon {
+  width: 24px;
+  height: 24px;
+  background: #002d54;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  margin-right: 10px;
+  font-size: 0.7rem;
+}
+
+.shared-tag {
+  color: #888;
+  font-size: 0.75rem;
+  margin-left: 10px;
+}
+
+
+.details-sidebar {
+  width: 300px;
+  border-left: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-box {
+  height: 180px;
+  background: #002d54;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-size: auto;
+}
+.preview-img {
+  width: 80px;
+  
+  width: 100%;
+  height: 100%;
+}
+
+.details-header {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+.details-header h3 {
+  font-size: 0.95rem;
+  margin-bottom: 5px;
+}
+.meta-info {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.tabs {
+  display: flex;
+  font-size: 0.75rem;
+  border-bottom: 1px solid #eee;
+}
+.tabs div {
+  padding: 10px 8px;
+  color: #888;
+  cursor: pointer;
+}
+.tab-active {
+  color: #333 !important;
+  border-bottom: 2px solid #333;
+  font-weight: bold;
+}
+.sub-tab {
+  font-size: 0.7rem;
+  color: #aaa;
   text-align: center;
-  color: #38bdf8;
-  margin-bottom: 20px;
+  padding: 8px;
+  background: #fcfcfc;
 }
+
+.sharing-section {
+  padding: 15px;
+}
+.sharing-toggle {
+  font-size: 0.8rem;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  gap: 15px;
+  padding-bottom: 5px;
+}
+.active-toggle {
+  border-bottom: 2px solid #333;
+  padding-bottom: 5px;
+}
+
+.share-input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  font-size: 0.8rem;
+  margin-bottom: 15px;
+}
+
+.shared-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.avatar {
+  width: 28px;
+  height: 28px;
+  background: #7986cb;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+.user-name {
+  font-size: 0.9rem;
+  flex: 1;
+}
+.user-controls {
+  color: #ccc;
+  display: flex;
+  gap: 10px;
+}
+*/

@@ -1,8 +1,8 @@
 import React from "react";
-import TikTacToe from "./TikTacToe";
+import Quiz from "./Quiz";
 
 function App() {
-  return <TikTacToe />;
+  return <Quiz />;
 }
 
 export default App;
